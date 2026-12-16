@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lourdes Farmacia | Farmacia en Aimogasta, La Rioja</title>
+<meta name="description" content="Lourdes Farmacia, en San Martín 714, Aimogasta, La Rioja. Farmacia desde 1996: medicamentos, obras sociales (PAMI, OSDE, Swiss Medical y más), control de presión y dermocosmética. Horarios, turnos de 24 hs y cómo llegar.">
+<meta name="theme-color" content="#64C2C8">
+
+<!-- Open Graph (cómo se ve al compartir el link en WhatsApp) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lourdes Farmacia">
+<meta property="og:description" content="Tu salud en buenas manos. Aimogasta, La Rioja. Horarios, turnos de 24 hs y obras sociales.">
+<meta property="og:locale" content="es_AR">
+<!-- La foto y la direccion que se ven al compartir el link. Son las tres
+     unicas URLs escritas a mano en todo el sitio: si algun dia cambia el
+     dominio, hay que actualizarlas acá y en ningun lado más. -->
+<meta property="og:url" content="https://lourdesfarmacia.com.ar/">
+<meta property="og:image" content="https://lourdesfarmacia.com.ar/img/exterior.jpeg">
+<meta property="og:image:alt" content="El local de Lourdes Farmacia en San Martín 714, Aimogasta">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lourdesfarmacia.com.ar/">
+
+<!-- Datos estructurados para Google: qué es (una farmacia), dónde está,
+     teléfono, horarios, redes. Es lo que alimenta la ficha de resultados.
+     app.js lo vuelve a escribir con lo que hay en datos.json, así lo que
+     se cambia desde el panel (horarios, teléfono) llega acá también. -->
+<script type="application/ld+json" id="datos-google">
+{
+  "@context": "https://schema.org",
+  "@type": "Pharmacy",
+  "@id": "https://lourdesfarmacia.com.ar/#farmacia",
+  "name": "Lourdes Farmacia",
+  "alternateName": "Farmacia Lourdes",
+  "url": "https://lourdesfarmacia.com.ar/",
+  "image": "https://lourdesfarmacia.com.ar/img/exterior.jpeg",
+  "logo": "https://lourdesfarmacia.com.ar/img/logo.png",
+  "telephone": "+5493827000000",
+  "email": "contacto@example.com",
+  "foundingDate": "1996",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "San Martín 714",
+    "addressLocality": "Aimogasta",
+    "addressRegion": "La Rioja",
+    "postalCode": "5310",
+    "addressCountry": "AR"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": -28.554033991958875, "longitude": -66.81161643417578 },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=San%20Mart%C3%ADn%20714%2C%20Aimogasta%2C%20La%20Rioja",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "13:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "09:00", "closes": "13:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "18:00", "closes": "22:00" }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/lourdesfarmaciaoficial/",
+    "https://www.facebook.com/lourdesfarmaciaoficial"
+  ],
+  "currenciesAccepted": "ARS",
+  "paymentAccepted": "Efectivo, Débito, Crédito, Mercado Pago"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Al subir cambios, subí el numero de ?v= para que los visitantes
+     no vean la version vieja guardada en el cache del navegador. -->
+<link rel="stylesheet" href="css/estilos.css?v=79">
+<!-- El ícono de la pestaña es el isotipo. El SVG para los navegadores
+     modernos; los PNG para Google (que lo muestra en los resultados y
+     pide múltiplos de 48) y para la pantalla de inicio del iPhone. -->
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="img/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+<script>
+  /* Todo esto corre ANTES de que se pinte la página. Si fuera al final,
+     el visitante vería un destello de la versión sin aplicar. */
+  (function () {
+    var raiz = document.documentElement;
+
+    // El tema guardado: sin esto, quien eligió oscuro ve un flash blanco.
+    try {
+      if (localStorage.getItem("tema") === "oscuro") {
+        raiz.setAttribute("data-tema", "oscuro");
+      }
+    } catch (e) { /* navegador con el almacenamiento bloqueado */ }
+
+    /* La entrada: primero se arma el logo solo y después aparece el
+       resto. Se la salta quien pidió menos movimiento y quien ya la vio
+       en esta visita: verla en cada página que abrís cansa rápido. */
+    var yaLaVio = false;
+    try { yaLaVio = sessionStorage.getItem("intro") === "vista"; } catch (e) {}
+    var quietito = window.matchMedia &&
+                   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!yaLaVio && !quietito) {
+      raiz.classList.add("intro");
+      try { sessionStorage.setItem("intro", "vista"); } catch (e) {}
+      /* Red de seguridad: si el JS de la página nunca corre (falla la
+         carga de datos, un error, lo que sea), la entrada se destraba
+         igual y nadie queda mirando una pantalla casi vacía. */
+      setTimeout(function () { raiz.classList.remove("intro"); }, 3500);
+    }
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- ==================== BARRA SUPERIOR ==================== -->
+<div class="barra-superior">
+  <div class="contenedor barra-superior__inner">
+    <span class="estado" id="estado-barra" aria-live="polite">
+      <span class="estado__punto"></span><span id="estado-barra-texto">Cargando horario…</span>
+    </span>
+    <span class="barra-superior__sep" aria-hidden="true"></span>
+    <span class="barra-superior__lugar" id="barra-lugar"></span>
+    <a class="barra-superior__tel" id="tel-barra" href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>
+      <span id="tel-barra-texto"></span>
+    </a>
+    <span class="barra-superior__redes" id="barra-redes"></span>
+  </div>
+</div>
+
+<!-- ==================== NAVEGACIÓN ==================== -->
+<header class="cabecera" id="cabecera">
+  <div class="contenedor cabecera__inner">
+    <a class="logo" href="#inicio" id="logo-link">
+      <span class="logo__marca" id="logo-marca"></span>
+      <span class="logo__texto">
+        <strong id="logo-nombre">Farmacia</strong>
+        <small id="logo-ciudad"></small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+      <a href="#servicios"><span>Servicios</span></a>
+      <a href="#horarios"><span>Horarios</span></a>
+      <a href="#coberturas"><span>Obras sociales</span></a>
+      <a href="#nosotros"><span>Nosotros</span></a>
+      <a href="#redes"><span>Seguinos</span></a>
+      <a href="#contacto"><span>Contacto</span></a>
+      <a class="btn btn--wpp nav__cta" id="nav-wpp" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.3 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.6 0l1-1.2c.2-.2.4-.2.6-.1l2.2 1c.3.2.5.2.5.4.1.1.1.6-.1 1.3z"/></svg>
+        Escribinos
+      </a>
+    </nav>
+
+    <button class="tema" id="tema" aria-label="Activar modo oscuro" aria-pressed="false">
+      <svg class="tema__sol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 110-10 5 5 0 010 10zm0-13a1 1 0 01-1-1V2a1 1 0 012 0v1a1 1 0 01-1 1zm0 18a1 1 0 01-1-1v-1a1 1 0 012 0v1a1 1 0 01-1 1zM4 13H3a1 1 0 010-2h1a1 1 0 010 2zm18 0h-1a1 1 0 010-2h1a1 1 0 010 2zM5.6 6.99l-.7-.7a1 1 0 011.4-1.42l.71.71A1 1 0 015.6 7zm12.7 12.72l-.7-.71a1 1 0 011.4-1.42l.71.71a1 1 0 01-1.41 1.42zM18.3 7a1 1 0 01-.7-1.71l.7-.71a1 1 0 111.42 1.41l-.71.71a1 1 0 01-.71.3zM5.6 19.72a1 1 0 01-.71-1.71l.71-.71A1 1 0 016.3 18.7l-.71.71a1 1 0 01-.7.3z"/></svg>
+      <svg class="tema__luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 22a10 10 0 01-1.4-19.9 1 1 0 011 1.5 8 8 0 009.5 11.6 1 1 0 011.2 1.4A10 10 0 0112.3 22z"/></svg>
+    </button>
+
+    <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="inicio">
+  <!-- El monograma del manual, ampliado y cortado por el borde, como
+       en la página "otras formas de aplicación" del kit de identidad -->
+  <div class="hero__fondo" aria-hidden="true">
+    <span class="marca-agua"></span>
+  </div>
+
+  <div class="contenedor hero__inner">
+    <div class="hero__texto">
+      <h1 id="hero-titulo">Lourdes <span class="destacado">Farmacia</span></h1>
+      <p class="hero__eslogan" id="hero-eslogan"></p>
+
+      <div class="hero__estado">
+        <span class="estado estado--grande">
+          <span class="estado__punto"></span>
+          <span id="hero-estado-texto">Cargando…</span>
+        </span>
+        <span class="hero__estado-detalle" id="hero-estado-detalle"></span>
+      </div>
+
+      <div class="hero__botones">
+        <a class="btn btn--wpp btn--grande" id="hero-wpp" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.3 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.6 0l1-1.2c.2-.2.4-.2.6-.1l2.2 1c.3.2.5.2.5.4.1.1.1.6-.1 1.3z"/></svg>
+          Escribinos por WhatsApp
+        </a>
+        <a class="btn btn--fantasma btn--grande" id="hero-tel" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>
+          Llamar
+        </a>
+      </div>
+
+      <ul class="hero__chips">
+        <li>Farmacéutico siempre presente</li>
+        <li>Turnos de 24 horas</li>
+        <li>Todas las obras sociales</li>
+      </ul>
+    </div>
+
+    <!-- El logo y la tarjeta son hijos directos de la grilla: así en
+         escritorio van los dos en la columna derecha, y en celular el
+         logo queda arriba del título y la tarjeta abajo del botón. -->
+    <div class="marca-grande" id="marca-grande">
+      <span class="marca-grande__halo" aria-hidden="true"></span>
+      <span class="marca-grande__caja" id="marca-grande-caja"></span>
+    </div>
+
+    <aside class="tarjeta-rapida" aria-label="Datos de la farmacia">
+      <h2>Hoy en la farmacia</h2>
+      <dl>
+        <div><dt>Dirección</dt><dd id="rapido-direccion"></dd></div>
+        <div><dt>Teléfono</dt><dd><a id="rapido-tel" href="#"></a></dd></div>
+        <div><dt>Hoy atendemos</dt><dd id="rapido-hoy"></dd></div>
+        <div><dt>Próximo turno 24 hs</dt><dd id="rapido-turno"></dd></div>
+      </dl>
+      <a class="btn btn--bloque" href="#contacto">Cómo llegar</a>
+    </aside>
+  </div>
+
+  <a class="hero__baja" href="#servicios" aria-label="Ir a los servicios">
+    <span aria-hidden="true"></span>
+  </a>
+
+</section>
+
+<!-- ==================== SERVICIOS ==================== -->
+<section class="seccion" id="servicios">
+  <div class="contenedor">
+    <header class="seccion__cabecera seccion__cabecera--ancha reveal">
+      <h2>No solo despachamos recetas</h2>
+      <p>Estas son las cosas que podés resolver en el local sin sacar turno ni pagar de más.</p>
+    </header>
+  </div>
+
+  <!-- El carrusel va FUERA del contenedor: corre a todo el ancho de la
+       pantalla y la primera tarjeta se alinea con el texto de arriba
+       (de eso se encarga --sangria en el CSS). Adentro del contenedor
+       se recortaria en el borde del contenido y pareceria una grilla
+       cortada en vez de una cinta. -->
+  <div class="grilla-servicios" id="grilla-servicios"></div>
+</section>
+
+<!-- ==================== MARCAS ==================== -->
+<section class="seccion seccion--marcas" id="marcas" hidden>
+  <div class="contenedor">
+    <header class="marcas__cabecera reveal">
+      <span class="seccion__eyebrow">En el local</span>
+      <h2>Marcas que trabajamos</h2>
+    </header>
+  </div>
+
+  <!-- La cinta va a lo ancho de la pantalla, no dentro del contenedor:
+       así los logos entran y salen por los bordes en vez de cortarse
+       de golpe contra el margen del contenido. -->
+  <div class="marcas__cinta" id="marcas-cinta"
+       role="region" aria-label="Marcas que trabajamos">
+    <div class="marcas__pista" id="marcas-pista"></div>
+  </div>
+
+  <div class="contenedor">
+  </div>
+</section>
+
+<!-- ==================== HORARIOS Y TURNOS ==================== -->
+<section class="seccion seccion--alt" id="horarios">
+
+  <div class="contenedor">
+    <header class="seccion__cabecera reveal">
+      <span class="seccion__eyebrow">Cuándo venir</span>
+      <h2>Horarios y <em>turnos de guardia</em></h2>
+      <p>Además del horario habitual, cubrimos turnos de 24 horas según el cronograma del colegio de farmacéuticos.</p>
+    </header>
+
+    <!-- La semana entera en una tira, con el día de hoy destacado. Se lee
+         de un vistazo, que es lo único que se le pide a un horario. -->
+    <div class="semana reveal">
+      <ul class="semana__dias" id="semana-dias" aria-label="Horarios de atención por día"></ul>
+      <p class="nota">Los feriados podemos modificar el horario. Consultanos por WhatsApp antes de venir.</p>
+    </div>
+
+    <div class="turnos reveal">
+      <header class="turnos__cabecera">
+        <h3>Próximos turnos de 24 horas</h3>
+        <p>Estos días la farmacia queda abierta toda la noche para urgencias.</p>
+      </header>
+      <ul class="lista-turnos" id="lista-turnos"></ul>
+      <p class="nota">Fuera de nuestros turnos, consultá la farmacia de guardia más cercana.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OBRAS SOCIALES ==================== -->
+<section class="seccion" id="coberturas">
+  <div class="contenedor">
+    <header class="seccion__cabecera seccion__cabecera--centro reveal">
+      <span class="seccion__eyebrow">Coberturas</span>
+      <h2>¿Trabajamos con <em>tu obra social</em>?</h2>
+      <p>Escribí el nombre y fijate al instante. Si no aparece, escribinos igual: sumamos coberturas seguido.</p>
+    </header>
+
+    <!-- Buscador: filtra la lista mientras escribís -->
+    <div class="buscador reveal">
+      <label class="visualmente-oculto" for="buscar-obra">Buscar obra social o prepaga</label>
+      <span class="buscador__lupa" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 10-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 110-9 4.5 4.5 0 010 9z"/></svg>
+      </span>
+      <input type="search" id="buscar-obra" autocomplete="off"
+             placeholder="Ej: PAMI, OSDE, Swiss Medical…">
+      <button type="button" class="buscador__limpiar" id="buscar-limpiar" hidden aria-label="Borrar la búsqueda">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
+      </button>
+    </div>
+    <p class="buscador__cuenta" id="buscar-cuenta" role="status" aria-live="polite"></p>
+
+    <ul class="grilla-obras" id="grilla-obras"></ul>
+
+    <div class="sin-resultado" id="sin-resultado" hidden>
+      <p><strong>No encontramos esa cobertura en la lista.</strong><br>
+         Puede que igual la trabajemos: consultanos y te confirmamos en el momento.</p>
+      <a class="btn btn--wpp" id="sin-resultado-wpp" href="#" target="_blank" rel="noopener">
+        Consultar por WhatsApp
+      </a>
+    </div>
+
+    <div class="dos-columnas">
+      <div class="panel reveal">
+        <h3>Cómo comprar con tu cobertura</h3>
+        <ol class="pasos">
+          <li><strong>Traé la receta.</strong> Puede ser en papel o electrónica desde la app de tu obra social.</li>
+          <li><strong>Presentá tu credencial</strong> y tu DNI. Si es receta electrónica alcanza con el código.</li>
+          <li><strong>Verificamos la cobertura</strong> en el momento y te informamos cuánto te cubre.</li>
+          <li><strong>Pagás solo la diferencia</strong> con el medio de pago que prefieras.</li>
+        </ol>
+      </div>
+      <div class="panel reveal">
+        <h3>Medios de pago</h3>
+        <ul class="lista-check" id="lista-pagos"></ul>
+        <p class="nota">Consultanos por promociones bancarias vigentes y descuentos de laboratorios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NOSOTROS ==================== -->
+<section class="seccion seccion--oscura" id="nosotros">
+  <div class="contenedor">
+    <div class="dos-columnas dos-columnas--desigual">
+      <div class="reveal">
+        <span class="seccion__eyebrow">Quiénes somos</span>
+        <h2 id="nosotros-titulo">Nosotros</h2>
+        <p class="parrafo-grande" id="nosotros-descripcion"></p>
+        <p>Nos conocen por nombre. Sabemos que detrás de cada receta hay una persona, y por eso dedicamos el tiempo que haga falta a explicar cómo se toma cada medicamento, qué esperar y cuándo volver a consultar al médico.</p>
+        <p class="matricula" id="nosotros-matricula"></p>
+      </div>
+      <div class="nosotros__lado">
+        <div class="numeros reveal">
+        <div class="numero"><strong class="contador" id="num-anios">25+</strong><span>años acompañando</span></div>
+        <div class="numero"><strong class="contador">4</strong><span>farmacéuticos matriculados</span></div>
+        <div class="numero"><strong class="contador" id="num-obras">12</strong><span>obras sociales</span></div>
+          <div class="numero"><strong>24 hs</strong><span>en días de turno</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aviso reveal" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 21h22L12 2zm0 6l7 12H5l7-12zm-1 4v4h2v-4h-2zm0 5v2h2v-2h-2z"/></svg>
+      <p><strong>Importante:</strong> la información de este sitio es de carácter general y no reemplaza la consulta médica. Ante cualquier síntoma, consultá a tu médico. Los medicamentos de venta bajo receta solo se dispensan con prescripción.</p>
+    </div>
+  </div>
+
+  <!-- ==================== LA FOTO DEL LOCAL ====================
+       Estática y nunca más ancha que el archivo (1000px): agrandarla
+       la pixela, y en celular un recorte se come el cartel. -->
+  <div class="contenedor">
+    <figure class="foto-local" id="foto-local" hidden>
+      <img id="foto-local-img" alt="" loading="lazy" width="1000" height="712">
+      <figcaption id="foto-local-pie"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== REDES ==================== -->
+<section class="seccion seccion--alt" id="redes">
+
+  <div class="contenedor">
+    <header class="seccion__cabecera seccion__cabecera--centro reveal">
+      <span class="seccion__eyebrow">Seguinos</span>
+      <h2>Lo que pasa <em>en la farmacia</em></h2>
+      <p>Las promos, las novedades y los días que estamos de turno los contamos por acá.</p>
+    </header>
+
+    <div class="muro">
+      <article class="red red--ig reveal" id="red-ig">
+        <header class="red__cabecera">
+          <span class="red__icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 3.2-1.6 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9C2.4 3.9 4 2.4 7.1 2.3c1.3-.1 1.7-.1 4.9-.1zm0 3.1a6.7 6.7 0 100 13.4 6.7 6.7 0 000-13.4zm0 11a4.3 4.3 0 110-8.6 4.3 4.3 0 010 8.6zm6.9-11.3a1.6 1.6 0 11-3.2 0 1.6 1.6 0 013.2 0z"/></svg>
+          </span>
+          <span class="red__quien">
+            <strong id="red-ig-nombre">Instagram</strong>
+            <small>Fotos, promos y novedades</small>
+          </span>
+          <a class="red__seguir" id="red-ig-seguir" href="#" target="_blank" rel="noopener">Seguir</a>
+        </header>
+        <div class="red__cuerpo" id="red-ig-cuerpo"></div>
+      </article>
+
+      <article class="red red--fb reveal" id="red-fb">
+        <header class="red__cabecera">
+          <span class="red__icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg>
+          </span>
+          <span class="red__quien">
+            <strong id="red-fb-nombre">Facebook</strong>
+            <small>Nuestras últimas publicaciones</small>
+          </span>
+          <a class="red__seguir" id="red-fb-seguir" href="#" target="_blank" rel="noopener">Seguir</a>
+        </header>
+        <div class="red__cuerpo" id="red-fb-cuerpo"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACTO ==================== -->
+<section class="seccion" id="contacto">
+  <div class="contenedor">
+    <header class="seccion__cabecera reveal">
+      <span class="seccion__eyebrow">Estamos cerca</span>
+      <h2>Contacto y <em>ubicación</em></h2>
+      <p>Escribinos, llamanos o pasá por el local. Respondemos dentro del horario de atención.</p>
+    </header>
+
+    <div class="contacto">
+      <div class="contacto__datos reveal">
+        <a class="tarjeta-contacto tarjeta-contacto--wpp" id="card-wpp" href="#" target="_blank" rel="noopener">
+          <span class="tarjeta-contacto__icono">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.3 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.6 0l1-1.2c.2-.2.4-.2.6-.1l2.2 1c.3.2.5.2.5.4.1.1.1.6-.1 1.3z"/></svg>
+          </span>
+          <span class="tarjeta-contacto__texto"><strong>WhatsApp</strong><small id="card-wpp-num"></small></span>
+          <span class="tarjeta-contacto__flecha" aria-hidden="true">→</span>
+        </a>
+
+        <a class="tarjeta-contacto" id="card-tel" href="#">
+          <span class="tarjeta-contacto__icono">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>
+          </span>
+          <span class="tarjeta-contacto__texto"><strong>Teléfono</strong><small id="card-tel-num"></small></span>
+          <span class="tarjeta-contacto__flecha" aria-hidden="true">→</span>
+        </a>
+
+        <a class="tarjeta-contacto" id="card-mail" href="#">
+          <span class="tarjeta-contacto__icono">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 8L4.4 7H19.6L12 13zM4 9.3V17h16V9.3l-8 6.3-8-6.3z"/></svg>
+          </span>
+          <span class="tarjeta-contacto__texto"><strong>Email</strong><small id="card-mail-dir"></small></span>
+          <span class="tarjeta-contacto__flecha" aria-hidden="true">→</span>
+        </a>
+
+        <a class="tarjeta-contacto" id="card-mapa" href="#" target="_blank" rel="noopener">
+          <span class="tarjeta-contacto__icono">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+          </span>
+          <span class="tarjeta-contacto__texto"><strong>Dirección</strong><small id="card-mapa-dir"></small></span>
+          <span class="tarjeta-contacto__flecha" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Instagram y Facebook se agregan acá, con la misma tarjeta -->
+      </div>
+
+      <form class="formulario panel reveal" id="formulario" novalidate>
+        <h3>Dejanos tu consulta</h3>
+        <p class="panel__intro">Te respondemos a la brevedad dentro del horario de atención.</p>
+
+        <div class="campo">
+          <label for="f-nombre">Nombre y apellido</label>
+          <input type="text" id="f-nombre" name="nombre" required autocomplete="name" placeholder="María Pérez">
+        </div>
+        <div class="campo">
+          <label for="f-email">Email o teléfono</label>
+          <input type="text" id="f-email" name="contacto" required autocomplete="email" placeholder="maria@mail.com">
+        </div>
+        <div class="campo">
+          <label for="f-motivo">Motivo</label>
+          <select id="f-motivo" name="motivo">
+            <option>Consulta por disponibilidad de un producto</option>
+            <option>Obras sociales y coberturas</option>
+            <option>Turnos y horarios</option>
+            <option>Soy proveedor / distribuidor</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-mensaje">Mensaje</label>
+          <textarea id="f-mensaje" name="mensaje" rows="4" required placeholder="Contanos en qué te podemos ayudar"></textarea>
+        </div>
+
+        <p class="nota nota--chica">No incluyas datos de salud sensibles en este formulario. Para consultas sobre tratamientos, hablalo con el farmacéutico en el local.</p>
+
+        <button class="btn btn--bloque btn--grande" type="submit">Enviar consulta</button>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <!-- El mapa va abajo, a todo el ancho. Como tercera columna queda
+         alto y angosto. -->
+      <div class="mapa reveal">
+      <iframe id="mapa-frame" title="Mapa de Google con la ubicación de la farmacia"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+      <div class="mapa__pie">
+        <span class="mapa__dir" id="mapa-dir"></span>
+        <a class="btn" id="mapa-indicaciones" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 00-1.4 0l-9 9a1 1 0 000 1.4l9 9a1 1 0 001.4 0l9-9a1 1 0 000-1.4zM13 15v-2.5h-3V15H8v-3.5a1 1 0 011-1h4V8l3.5 3.5L13 15z"/></svg>
+          Cómo llegar
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== PIE ==================== -->
+<footer class="pie">
+  <!-- El isotipo enorme y tenue, cortado por el borde: igual que en la
+       portada. Le da profundidad al bloque. -->
+  <span class="marca-agua pie__marca-agua" aria-hidden="true"></span>
+  <div class="contenedor">
+    <div class="pie__arriba">
+      <div class="pie__quien">
+        <div class="logo logo--pie">
+          <span class="logo__marca" id="logo-marca-pie"></span>
+          <span class="logo__texto"><strong id="pie-nombre"></strong><small id="pie-ciudad"></small></span>
+        </div>
+        <address class="pie__datos">
+          <a id="pie-direccion" href="#" target="_blank" rel="noopener"></a>
+          <a id="pie-tel" href="#"></a>
+        </address>
+        <p class="pie__legal" id="pie-matricula"></p>
+      </div>
+      <div class="pie__columnas">
+        <nav class="pie__col" aria-label="Secciones del sitio">
+          <h3>Secciones</h3>
+          <a href="#servicios">Servicios</a>
+          <a href="#horarios">Horarios</a>
+          <a href="#coberturas">Obras sociales</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="pie__col pie__col--social">
+          <h3>Seguinos</h3>
+          <div class="pie__redes" id="pie-redes"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pie__abajo">
+      <p class="pie__copy">&copy; <span id="pie-anio"></span> <span id="pie-nombre2"></span>. Todos los derechos reservados.</p>
+      <p class="pie__estado" id="pie-estado" hidden></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== CHATBOT ==================== -->
+<a class="wpp-flotante" id="wpp-flotante" href="#" target="_blank" rel="noopener"
+   aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.3 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.6 0l1-1.2c.2-.2.4-.2.6-.1l2.2 1c.3.2.5.2.5.4.1.1.1.6-.1 1.3z"/></svg>
+  <span class="wpp-flotante__globo">Escribinos</span>
+</a>
+
+<button class="chat-burbuja" id="chat-burbuja" aria-label="Hablar con Daisy" aria-expanded="false" aria-controls="chat-ventana">
+  <span class="chat-burbuja__marco" aria-hidden="true">
+    <img class="chat-burbuja__cara" src="img/daisy-cara.png" alt="" width="320" height="320">
+  </span>
+  <svg class="chat-burbuja__cerrar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
+  <span class="chat-globo" id="chat-badge" aria-hidden="true" hidden></span>
+</button>
+
+<section class="chat-ventana" id="chat-ventana" role="dialog" aria-labelledby="chat-titulo" hidden>
+  <header class="chat-cabecera">
+    <span class="chat-avatar" id="chat-avatar" aria-hidden="true">
+      <img src="img/daisy-cara.png" alt="" width="320" height="320">
+    </span>
+    <div class="chat-cabecera__texto">
+      <h2 id="chat-titulo">Daisy</h2>
+      <p id="chat-subtitulo">Consultas frecuentes</p>
+    </div>
+    <button class="chat-cerrar" id="chat-cerrar" aria-label="Cerrar asistente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
+    </button>
+  </header>
+
+  <div class="chat-cuerpo" id="chat-cuerpo" aria-live="polite"></div>
+
+  <div class="chat-opciones" id="chat-opciones"></div>
+
+  <form class="chat-form" id="chat-form">
+    <label class="visualmente-oculto" for="chat-input">Escribí tu consulta</label>
+    <input type="text" id="chat-input" placeholder="Escribí tu consulta…" autocomplete="off">
+    <button type="submit" aria-label="Enviar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>
+    </button>
+  </form>
+
+  <p class="chat-disclaimer">Daisy es una asistente automática. No brinda consejo médico ni recomienda medicamentos.</p>
+</section>
+
+<script src="js/app.js?v=79"></script>
+<script src="js/chatbot.js?v=79"></script>
+<!-- Va último: trae datos.json y recién ahí arma la página -->
+<script src="js/cargar.js?v=79"></script>
+
+<!-- Identity de Netlify: solo hace falta acá para que el link de invitación
+     que llega por mail abra el panel. La página en sí no lo usa para nada. -->
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", function (usuario) {
+      if (!usuario) {
+        window.netlifyIdentity.on("login", function () {
+          document.location.href = "/admin/";
+        });
+      }
+    });
+  }
+</script>
+</body>
+</html>

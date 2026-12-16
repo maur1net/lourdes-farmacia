@@ -1,0 +1,18 @@
+# Netlify publica la carpeta tal cual: el sitio es estatico, no se compila nada.
+[build]
+  publish = "."
+  command = ""
+
+# El panel no deberia aparecer en Google
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# La copia en lourdesfarmacia.netlify.app manda al dominio propio. Sin
+# esto Google ve dos sitios iguales y reparte el puntaje entre los dos.
+[[redirects]]
+  from = "https://lourdesfarmacia.netlify.app/*"
+  to = "https://lourdesfarmacia.com.ar/:splat"
+  status = 301
+  force = true

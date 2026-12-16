@@ -1,0 +1,218 @@
+# ============================================================
+# PANEL DE ADMINISTRACIÓN
+#
+# Define qué se puede editar desde /admin y con qué forma.
+# Cada vez que alguien guarda, el panel escribe datos.json en
+# GitHub y Netlify vuelve a publicar el sitio solo.
+#
+# OJO: si un dato existe en datos.json pero no está listado acá,
+# el panel lo borra al guardar. Si agregás algo nuevo al JSON,
+# agregalo también en este archivo.
+# ============================================================
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Permite probar el panel en tu maquina sin login, corriendo
+# "npx decap-server" en otra terminal. Decap solo lo tiene en cuenta
+# cuando el sitio se abre desde localhost, asi que en produccion no
+# cambia nada.
+local_backend: true
+
+# Las imágenes que suban desde el panel van a img/
+media_folder: "img"
+public_folder: "img"
+
+locale: "es"
+
+# Los cambios se publican directo, sin flujo de aprobación:
+# es una sola persona cargando datos, no una redacción.
+publish_mode: simple
+
+collections:
+  - name: "farmacia"
+    label: "Farmacia"
+    files:
+      - name: "datos"
+        label: "Datos de la farmacia"
+        file: "datos.json"
+        description: >-
+          Todo lo que muestra la página. Lo que más se cambia está arriba.
+        fields:
+
+          # ---------- Lo que cambia seguido ----------
+          - label: "Turnos de 24 hs"
+            name: "turnos"
+            widget: "list"
+            required: false
+            summary: "{{fields.fecha}}"
+            hint: >-
+              Los días que la farmacia queda de turno. Las fechas que ya
+              pasaron desaparecen solas de la web, no hace falta borrarlas.
+            field:
+              label: "Fecha"
+              name: "fecha"
+              widget: "datetime"
+              date_format: "YYYY-MM-DD"
+              time_format: false
+              format: "YYYY-MM-DD"
+              picker_utc: true
+
+          - label: "Publicaciones de Instagram"
+            name: "publicaciones"
+            widget: "list"
+            required: false
+            hint: >-
+              Pegá el link de la publicación (en Instagram: los tres puntitos,
+              "Copiar enlace"). Se muestran las dos primeras. Si la lista queda
+              vacía, aparece una invitación a seguir la cuenta.
+            field: { label: "Link", name: "link", widget: "string" }
+
+          - label: "Horarios de atención"
+            name: "horarios"
+            widget: "list"
+            collapsed: true
+            summary: "{{fields.nombre}}"
+            hint: >-
+              Un renglón por día. Si un día no abren, dejalo sin ningún rango
+              horario y la web lo muestra como cerrado.
+            fields:
+              - label: "Día"
+                name: "dia"
+                widget: "select"
+                options:
+                  - { label: "Lunes", value: "1" }
+                  - { label: "Martes", value: "2" }
+                  - { label: "Miércoles", value: "3" }
+                  - { label: "Jueves", value: "4" }
+                  - { label: "Viernes", value: "5" }
+                  - { label: "Sábado", value: "6" }
+                  - { label: "Domingo", value: "0" }
+              - { label: "Nombre del día", name: "nombre", widget: "string" }
+              - label: "Rangos horarios"
+                name: "rangos"
+                widget: "list"
+                required: false
+                summary: "{{fields.desde}} a {{fields.hasta}}"
+                hint: "Si cierran al mediodía, cargá dos rangos."
+                fields:
+                  - { label: "Abre", name: "desde", widget: "string", hint: "Ej: 08:00" }
+                  - { label: "Cierra", name: "hasta", widget: "string", hint: "Ej: 13:00" }
+
+          - label: "Marcas que trabajamos"
+            name: "marcas"
+            widget: "list"
+            collapsed: true
+            summary: "{{fields.nombre}}"
+            hint: >-
+              Si no cargás logo, la tarjeta muestra el nombre escrito.
+              Los logos van mejor en PNG con fondo transparente.
+            fields:
+              - { label: "Nombre", name: "nombre", widget: "string" }
+              - { label: "Logo", name: "logo", widget: "image", required: false }
+
+          # ---------- Lo que casi no cambia ----------
+          - label: "Servicios"
+            name: "servicios"
+            widget: "list"
+            collapsed: true
+            summary: "{{fields.titulo}}"
+            hint: "El primero de la lista se muestra más grande, destacado."
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Texto", name: "texto", widget: "text" }
+              - label: "Ícono"
+                name: "icono"
+                widget: "select"
+                options:
+                  - { label: "Receta / medicamentos", value: "receta" }
+                  - { label: "Credencial / obra social", value: "credencial" }
+                  - { label: "Corazón / presión", value: "presion" }
+                  - { label: "Jeringa / inyectable", value: "inyeccion" }
+                  - { label: "Vacuna", value: "vacuna" }
+                  - { label: "Bebé", value: "bebe" }
+                  - { label: "Gota / dermocosmética", value: "dermo" }
+                  - { label: "Perfume", value: "perfume" }
+                  - { label: "Cartera", value: "cartera" }
+                  - { label: "Moto / envíos", value: "moto" }
+
+          - label: "Obras sociales y prepagas"
+            name: "obrasSociales"
+            widget: "list"
+            summary: "{{fields.nombre}}"
+            hint: >-
+              Si no cargás logo, la tarjeta muestra un cuadradito con las
+              iniciales. Si el nombre lleva sigla, ponela entre paréntesis y
+              el sitio la usa para eso: "Red de Seguro Médico (RSM)". Los
+              logos van mejor en SVG o PNG con fondo transparente.
+            fields:
+              - { label: "Nombre", name: "nombre", widget: "string" }
+              - { label: "Logo", name: "logo", widget: "image", required: false }
+
+          - label: "Medios de pago"
+            name: "mediosPago"
+            widget: "list"
+            field: { label: "Medio de pago", name: "medio", widget: "string" }
+
+          # ---------- Contacto ----------
+          - { label: "Teléfono (como se muestra)", name: "telefono", widget: "string" }
+          - label: "Teléfono para llamar"
+            name: "telefonoLink"
+            widget: "string"
+            hint: "Con código de país y sin espacios. Ej: +5493827000000"
+          - label: "WhatsApp"
+            name: "whatsapp"
+            widget: "string"
+            hint: "Con código de país. El signo + y los guiones se limpian solos."
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Dirección", name: "direccion", widget: "string" }
+          - { label: "Ciudad y provincia", name: "ciudad", widget: "string" }
+          - { label: "Código postal", name: "codigoPostal", widget: "string", required: false }
+          - label: "Latitud"
+            name: "lat"
+            widget: "number"
+            value_type: "float"
+            hint: >-
+              Para el mapa. En Google Maps: click derecho sobre el local y
+              "copiar coordenadas". El primer número es la latitud.
+          - { label: "Longitud", name: "lng", widget: "number", value_type: "float" }
+
+          # ---------- Redes ----------
+          - { label: "Link de Instagram", name: "instagram", widget: "string", required: false }
+          - label: "Usuario de Instagram"
+            name: "usuarioInstagram"
+            widget: "string"
+            required: false
+            hint: "Sin la arroba"
+          - { label: "Link de Facebook", name: "facebook", widget: "string", required: false }
+
+          # ---------- Identidad ----------
+          - { label: "Nombre de la farmacia", name: "nombre", widget: "string" }
+          - { label: "Frase corta", name: "eslogan", widget: "string" }
+          - { label: "Descripción", name: "descripcion", widget: "text" }
+          - label: "Dirección técnica y matrícula"
+            name: "matricula"
+            widget: "string"
+            hint: "Es información obligatoria para una farmacia."
+          - { label: "Año de apertura", name: "anioFundacion", widget: "number", value_type: "int" }
+          - label: "Foto del local"
+            name: "foto"
+            widget: "image"
+            required: false
+            hint: "Aparece en la sección Nosotros. Si no cargás ninguna, esa sección va sin foto."
+          - { label: "Logo completo", name: "logo", widget: "image", required: false }
+          - label: "Isotipo"
+            name: "isotipo"
+            widget: "image"
+            required: false
+            hint: "Solo el círculo, sin el texto. Se usa chico, en el encabezado y el pie."
+
+          # ---------- Avanzado ----------
+          - label: "Dirección del formulario"
+            name: "formEndpoint"
+            widget: "string"
+            required: false
+            hint: >-
+              Vacío: el formulario abre el programa de correo del visitante.
+              Con una URL de Formspree, los mensajes llegan a la casilla.

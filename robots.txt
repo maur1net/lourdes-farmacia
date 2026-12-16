@@ -1,0 +1,6 @@
+# Todo el sitio se puede indexar, menos el panel de administración.
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://lourdesfarmacia.com.ar/sitemap.xml

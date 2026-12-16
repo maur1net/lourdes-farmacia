@@ -1,0 +1,270 @@
+{
+  "turnos": [
+    "2026-10-02",
+    "2026-10-10",
+    "2026-10-18",
+    "2026-10-31",
+    "2026-11-07",
+    "2026-11-15",
+    "2026-11-23",
+    "2026-12-01",
+    "2026-12-09",
+    "2026-12-17",
+    "2026-12-25"
+  ],
+  "eslogan": "Tu salud en buenas manos.",
+  "usuarioInstagram": "lourdesfarmaciaoficial",
+  "codigoPostal": "5310",
+  "foto": "img/exterior.jpeg",
+  "lng": -66.81161643417578,
+  "facebook": "https://www.facebook.com/lourdesfarmaciaoficial",
+  "nombre": "Lourdes Farmacia",
+  "publicaciones": [
+    "https://www.instagram.com/p/DdG5zgQic9m/"
+  ],
+  "logo": "img/logo.png",
+  "obrasSociales": [
+    {
+      "nombre": "OSDE",
+      "logo": "img/obras/osde.png"
+    },
+    {
+      "nombre": "Swiss Medical",
+      "logo": "img/obras/swiss-medical.png"
+    },
+    {
+      "nombre": "Sancor Salud",
+      "logo": "img/obras/sancor-salud.svg"
+    },
+    {
+      "nombre": "PAMI",
+      "logo": "img/obras/pami.svg"
+    },
+    {
+      "nombre": "OSECAC",
+      "logo": "img/obras/osecac.png"
+    },
+    {
+      "nombre": "Red de Seguro Médico (RSM)",
+      "logo": "img/obras/rsm.png"
+    },
+    {
+      "nombre": "Boreal",
+      "logo": "img/obras/boreal.svg"
+    },
+    {
+      "nombre": "Jerárquicos Salud",
+      "logo": "img/obras/jerarquicos.svg"
+    }
+  ],
+  "descripcion": "Estamos en Aimogasta desde 1996. Acá siempre hay un farmacéutico atendiendo, no un mostrador con alguien que despacha y ya. Si no tenemos algo, lo pedimos. Si tenés una duda, te la contestamos.",
+  "anioFundacion": 1996,
+  "telefonoLink": "+5493827000000",
+  "direccion": "San Martín 714",
+  "horarios": [
+    {
+      "dia": "1",
+      "nombre": "Lunes",
+      "rangos": [
+        {
+          "desde": "08:00",
+          "hasta": "13:00"
+        },
+        {
+          "desde": "18:00",
+          "hasta": "22:00"
+        }
+      ]
+    },
+    {
+      "dia": "2",
+      "nombre": "Martes",
+      "rangos": [
+        {
+          "desde": "08:00",
+          "hasta": "13:00"
+        },
+        {
+          "desde": "18:00",
+          "hasta": "22:00"
+        }
+      ]
+    },
+    {
+      "dia": "3",
+      "nombre": "Miércoles",
+      "rangos": [
+        {
+          "desde": "08:00",
+          "hasta": "13:00"
+        },
+        {
+          "desde": "18:00",
+          "hasta": "22:00"
+        }
+      ]
+    },
+    {
+      "dia": "4",
+      "nombre": "Jueves",
+      "rangos": [
+        {
+          "desde": "08:00",
+          "hasta": "13:00"
+        },
+        {
+          "desde": "18:00",
+          "hasta": "22:00"
+        }
+      ]
+    },
+    {
+      "dia": "5",
+      "nombre": "Viernes",
+      "rangos": [
+        {
+          "desde": "08:00",
+          "hasta": "13:00"
+        },
+        {
+          "desde": "18:00",
+          "hasta": "22:00"
+        }
+      ]
+    },
+    {
+      "dia": "6",
+      "nombre": "Sábado",
+      "rangos": [
+        {
+          "desde": "09:00",
+          "hasta": "13:00"
+        },
+        {
+          "desde": "18:00",
+          "hasta": "22:00"
+        }
+      ]
+    },
+    {
+      "dia": "0",
+      "nombre": "Domingo",
+      "rangos": []
+    }
+  ],
+  "whatsapp": "+5493827000000",
+  "instagram": "https://www.instagram.com/lourdesfarmaciaoficial/",
+  "telefono": "3827-000000",
+  "marcas": [
+    {
+      "nombre": "La Roche-Posay",
+      "logo": "img/marcas/la-roche-posay.png"
+    },
+    {
+      "nombre": "Vichy",
+      "logo": "img/marcas/vichy.png"
+    },
+    {
+      "nombre": "Eucerin",
+      "logo": "img/marcas/eucerin.png"
+    },
+    {
+      "nombre": "ISDIN",
+      "logo": "img/marcas/isdin.png"
+    },
+    {
+      "nombre": "L'Oréal Paris",
+      "logo": "img/marcas/loreal-paris.png"
+    },
+    {
+      "nombre": "Caviahue",
+      "logo": "img/marcas/caviahue.png"
+    },
+    {
+      "nombre": "Midermus",
+      "logo": "img/marcas/midermus.png"
+    },
+    {
+      "nombre": "Dove",
+      "logo": "img/marcas/dove.png"
+    },
+    {
+      "nombre": "Huggies",
+      "logo": "img/marcas/huggies.png"
+    },
+    {
+      "nombre": "Cetaphil",
+      "logo": "img/marcas/cetaphil.png"
+    },
+    {
+      "nombre": "Avène",
+      "logo": "img/marcas/avene.png"
+    },
+    {
+      "nombre": "Bioderma",
+      "logo": "img/marcas/bioderma.png"
+    },
+    {
+      "nombre": "Nivea",
+      "logo": "img/marcas/nivea.png"
+    },
+    {
+      "nombre": "Johnson's Baby",
+      "logo": "img/marcas/johnsons-baby.png"
+    },
+    {
+      "nombre": "Pampers",
+      "logo": "img/marcas/pampers.png"
+    }
+  ],
+  "ciudad": "Aimogasta, La Rioja",
+  "isotipo": "img/isotipo.png",
+  "formEndpoint": "",
+  "mediosPago": [
+    "Efectivo",
+    "Débito",
+    "Crédito",
+    "Mercado Pago",
+    "Cuenta corriente"
+  ],
+  "email": "contacto@example.com",
+  "servicios": [
+    {
+      "icono": "receta",
+      "titulo": "Recetas y medicamentos",
+      "texto": "Venta libre y bajo receta. Si justo no lo tenemos, lo encargamos y por lo general llega en el día."
+    },
+    {
+      "icono": "credencial",
+      "titulo": "Obras sociales y prepagas",
+      "texto": "Traé la credencial y la receta, y del trámite nos ocupamos nosotros. Te decimos en el momento cuánto te cubre."
+    },
+    {
+      "icono": "presion",
+      "titulo": "Control de presión arterial",
+      "texto": "Pasá cuando quieras, sin turno y sin cargo. Se lo tomamos y te lo anotamos para que lo lleves al médico."
+    },
+    {
+      "icono": "bebe",
+      "titulo": "Mamá y bebé",
+      "texto": "Leches, pañales, mamaderas y lo que haga falta para los primeros meses. Manejamos las marcas de siempre."
+    },
+    {
+      "icono": "dermo",
+      "titulo": "Dermocosmética",
+      "texto": "Te ayudamos a elegir según tu tipo de piel, sin venderte diez productos que no necesitás."
+    },
+    {
+      "icono": "perfume",
+      "titulo": "Perfumes",
+      "texto": "Fragancias para mujer y para hombre. Pasá a probarlas tranquila, sin apuro."
+    },
+    {
+      "icono": "cartera",
+      "titulo": "Carteras",
+      "texto": "Tenemos carteras y accesorios. Van cambiando seguido, así que fijate las novedades en Instagram."
+    }
+  ],
+  "matricula": "Dirección Técnica: Farm. Nombre Apellido",
+  "lat": -28.554033991958875
+}

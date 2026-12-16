@@ -1,0 +1,19 @@
+# Local editor and tool settings
+.claude/
+.vscode/
+.idea/
+
+# Environment files (the site does not use any, but never commit them)
+.env
+.env.*
+
+# Netlify CLI local state
+.netlify/
+
+# Dependencies and logs
+node_modules/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
