@@ -914,7 +914,8 @@ h2 em, h1 .destacado {
 /* ============================================================
    REDES SOCIALES
    ============================================================ */
-.muro { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; align-items: stretch; }
+/* min(320px, 100%): en celulares de 320px el mínimo fijo era más ancho que el contenido */
+.muro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.5rem; align-items: stretch; }
 .red {
   border: 1px solid var(--linea); border-radius: var(--r-lg); background: var(--panel); overflow: hidden;
   display: flex; flex-direction: column;
@@ -986,7 +987,7 @@ h2 em, h1 .destacado {
    contenido más ancho, y el desplegable "Motivo" mide lo que su opción
    más larga. En celular eso empujaba la página más allá de la pantalla. */
 .contacto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: stretch; margin-bottom: 1.5rem; }
-.contacto__datos { display: grid; gap: .8rem; grid-auto-rows: 1fr; }
+.contacto__datos { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; grid-auto-rows: 1fr; }
 
 @media (max-width: 699px) {
   .contacto { grid-template-columns: minmax(0, 1fr); }
@@ -1008,7 +1009,10 @@ h2 em, h1 .destacado {
 .tarjeta-contacto__icono svg { width: 20px; height: 20px; fill: var(--aqua-fuerte); }
 .tarjeta-contacto--wpp .tarjeta-contacto__icono { background: rgba(14,122,102,.12); }
 .tarjeta-contacto--wpp .tarjeta-contacto__icono svg { fill: var(--wpp-osc); }
-.tarjeta-contacto__texto { display: flex; flex-direction: column; line-height: 1.35; }
+/* min-width:0 y overflow-wrap: un mail largo se corta en renglones en
+   vez de ensanchar la tarjeta y, con ella, la página entera en celular. */
+.tarjeta-contacto__texto { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.tarjeta-contacto__texto small { overflow-wrap: anywhere; }
 .tarjeta-contacto__texto strong { font-size: .95rem; }
 .tarjeta-contacto__texto small { font-size: .85rem; color: var(--texto-suave); }
 .tarjeta-contacto__flecha { margin-left: auto; width: 16px; height: 16px; fill: var(--texto-suave); transition: transform 220ms var(--salida); }
